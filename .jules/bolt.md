@@ -9,3 +9,7 @@
 ## 2026-03-25 - Non-blocking configuration I/O
 **Learning:** Performing synchronous file operations (`fs.writeFileSync`, `fs.readFileSync`) within an `async` function blocks the Node.js event loop, preventing it from handling other concurrent tasks even if the operation itself is relatively fast.
 **Action:** Always prefer `fs.promises` (or `fs/promises`) for I/O operations inside `async` functions to ensure the event loop remains unblocked and the application stays responsive.
+
+## 2024-05-20 - Optimizing bulk attribute extraction in Playwright
+**Learning:** Using `Promise.all` with `.elementHandles()` mapping or `locator().all()` mapping to extract single properties (like `href` or `innerText`) from a list of elements still incurs O(N) IPC overhead, because each element requires a separate command to be sent to the browser.
+**Action:** Replace `await Promise.all((await locator.elementHandles()).map(el => el.getAttribute('href')))` with `await locator.evaluateAll(elements => elements.map(el => el.getAttribute('href')))`. Replace `await Promise.all((await locator.all()).map(el => el.innerText()))` with `await locator.allInnerTexts()`. These native batch methods execute directly in the browser context, reducing IPC calls to O(1).
