@@ -9,3 +9,6 @@
 ## 2026-03-25 - Non-blocking configuration I/O
 **Learning:** Performing synchronous file operations (`fs.writeFileSync`, `fs.readFileSync`) within an `async` function blocks the Node.js event loop, preventing it from handling other concurrent tasks even if the operation itself is relatively fast.
 **Action:** Always prefer `fs.promises` (or `fs/promises`) for I/O operations inside `async` functions to ensure the event loop remains unblocked and the application stays responsive.
+## 2024-05-20 - Optimizing Playwright locators mapped with Promise.all
+**Learning:** Using `Promise.all` with `.map()` over `elementHandles()` or `locator.all()` incurs O(N) Playwright Inter-Process Communication (IPC) calls, as each element interaction crosses the boundary.
+**Action:** Instead, use native batch methods like `locator.evaluateAll()` or `locator.allInnerTexts()` to execute directly in the browser context (O(1) latency).
